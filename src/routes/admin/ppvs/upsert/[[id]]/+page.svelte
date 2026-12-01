@@ -43,17 +43,6 @@
 				<ImageInput label="Imagen" name="image" bind:image={ppv.image as string} />
 				<RadioList label="Activo" name="ppv_type" bind:value={ppv.type} options={data.ppvTypes} />
 
-				<div class="w1 description-block form-item">
-					<label class="label form-label" for="description">Descripcion</label>
-					<textarea
-						id="description"
-						class="description"
-						placeholder="Descripción"
-						name="description"
-						bind:value={ppv.description}
-					></textarea>
-				</div>
-
 				<div class="w1 grid grid-two-column gap-small">
 					<ToggleInput label="Activo" name="active" checked={ppv.active} />
 				</div>
@@ -75,6 +64,17 @@
 					class="w1 flatpickr-input"
 					bind:value={ppv.game_date}
 				/>
+			</div>
+
+			<div class="w1 description-block form-item">
+				<label class="label form-label" for="description">Descripcion</label>
+				<textarea
+					id="description"
+					class="description"
+					placeholder="Descripción"
+					name="description"
+					bind:value={ppv.description}
+				></textarea>
 			</div>
 		</Box>
 	</div>
