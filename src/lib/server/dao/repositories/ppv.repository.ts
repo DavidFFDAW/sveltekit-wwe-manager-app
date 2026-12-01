@@ -30,6 +30,25 @@ export class PPVRepository extends Repository<
 		}
 	];
 
+	public types = [
+		{
+			value: 'weekly',
+			label: 'Semanal'
+		},
+		{
+			value: 'ppv',
+			label: 'PPV'
+		},
+		{
+			value: 'special',
+			label: 'Especial'
+		},
+		{
+			value: 'tbd',
+			label: 'Por definir'
+		}
+	];
+
 	private readonly weekly: string[] = ['Raw', 'SmackDown', 'AWL', 'Evolution', 'Thursday Night Main Event'];
 
 	constructor() {
@@ -46,6 +65,13 @@ export class PPVRepository extends Repository<
 			select: { name: true },
 			orderBy: { game_date: 'asc' }
 		}).then((results) => [...this.weekly, ...results.map((r) => r.name)]);
+	}
+
+	getActivePPVs() {
+		return this.get({
+			where: { active: true },
+			orderBy: { annual_order: 'asc' }
+		});
 	}
 
 	updatePpvDate(id: number, newDate: Date | null): Promise<PPV> {

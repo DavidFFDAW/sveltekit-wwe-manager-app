@@ -48,7 +48,7 @@
 	aria-busy={pending}
 >
 	<input type="hidden" name="_update_id" value={ppv.id} />
-	<a class="edit" href="/admin/ppvs/update/{ppv.id}" aria-label="Editar {ppv.name}"
+	<a class="edit" href="/admin/ppvs/upsert/{ppv.id}" aria-label="Editar {ppv.name}"
 		><i class="bi bi-pencil" aria-hidden="true"></i> Editar</a
 	>
 	<button

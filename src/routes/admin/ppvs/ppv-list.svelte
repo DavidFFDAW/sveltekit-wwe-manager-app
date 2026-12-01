@@ -17,7 +17,7 @@
 	{#each ppvs as ppv (ppv.id)}
 		<li>
 			<article class="ppv-card">
-				<a class="image-link" href="/admin/ppvs/update/{ppv.id}" aria-label="Editar {ppv.name}">
+				<a class="image-link" href="/admin/ppvs/upsert/{ppv.id}" aria-label="Editar {ppv.name}">
 					<img src={ppv.image || '/noimage.jpg'} alt="" width="400" height="180" use:errorimage />
 				</a>
 
@@ -32,7 +32,7 @@
 							<span class="abbreviation">{ppv.abbreviation}</span>
 						{/if}
 					</div>
-					<h3><a href="/admin/ppvs/update/{ppv.id}">{ppv.name}</a></h3>
+					<h3><a href="/admin/ppvs/upsert/{ppv.id}">{ppv.name}</a></h3>
 					<div class="event-date" class:undated={!ppv.game_date}>
 						<i class="bi bi-calendar3" aria-hidden="true"></i>
 						{#if ppv.game_date}

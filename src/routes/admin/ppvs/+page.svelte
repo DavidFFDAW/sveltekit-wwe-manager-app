@@ -31,7 +31,7 @@
 				<i class="bi bi-plus-lg" aria-hidden="true"></i>
 				Ver calendario
 			</a>
-			<a class="panel-button primary" href="/admin/ppvs/create">
+			<a class="panel-button primary" href="/admin/ppvs/upsert">
 				<i class="bi bi-plus-lg" aria-hidden="true"></i>
 				Crear PPV
 			</a>
