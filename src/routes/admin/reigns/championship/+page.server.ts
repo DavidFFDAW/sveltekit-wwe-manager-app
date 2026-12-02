@@ -9,8 +9,15 @@ export const load = async ({ locals, url }) => {
 	if (!Helpers.hasPermission(locals)) throw Helpers.redirection('/');
 
 	const paramChampionship = url.searchParams.get('id');
+	const championshipId = Number(paramChampionship);
 	const year = url.searchParams.get('year') ? Number(url.searchParams.get('year')) : new Date().getFullYear();
 	const currentYear = new Date().getFullYear();
+
+	const [longestReign, shortestReign, moreDefencesReign] = await Promise.all([
+		reigns.getLongestReignForChampionship(championshipId),
+		reigns.getShortestReignForChampionship(championshipId),
+		reigns.getMoreDefencesReignForChampionship(championshipId)
+	]);
 
 	const reignlist = await reigns.get({
 		where: {
@@ -62,9 +69,14 @@ export const load = async ({ locals, url }) => {
 	return {
 		reigns_panel: {
 			type: 'reigns',
+			championshipId,
 			currentYear: year,
 			years: differentYears,
-			championshipId: Number(paramChampionship),
+			championship_stats: {
+				longestReign,
+				shortestReign,
+				moreDefencesReign
+			},
 			reigns: reignlist.map(
 				reign =>
 					({

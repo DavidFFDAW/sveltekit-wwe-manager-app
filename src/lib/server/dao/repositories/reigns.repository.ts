@@ -178,6 +178,90 @@ export class ReignsRepository extends Repository<
 	getModel() {
 		return this.prisma.championshipReign;
 	}
+	
+	public async getWrestlerRankingForChampionship(championshipId: number) {
+		const rows = await this.prisma.$queryRaw<{
+			wrestler_id: number;
+			name: string;
+			wrestler_image: string | null;
+			total_reigns: bigint;
+			total_days: Prisma.Decimal | bigint | number;
+		}[]>`
+		SELECT
+			w.id AS wrestler_id,
+			w.name,
+			w.image_name AS wrestler_image,
+			COUNT(*) AS total_reigns,
+			SUM(r.days) AS total_days
+		FROM championship_reigns r
+		INNER JOIN wrestler w
+			ON (w.id = r.wrestler_id OR w.id = r.partner)
+		WHERE r.championship_id = ${championshipId}
+		GROUP BY w.id, w.name, w.image_name
+		ORDER BY total_reigns DESC, total_days DESC, w.id ASC
+	`;
+
+		return rows.map(row => ({
+			...row,
+			total_reigns: Number(row.total_reigns),
+			total_days: Number(row.total_days)
+		}));
+	}
+
+	public getLongestReignForChampionship(championshipId: number) {
+		return this.prisma.championshipReign.findFirst({
+			where: {
+				championship_id: championshipId
+			},
+			include: {
+				Wrestler: true,
+				Partner: true,
+				Team: true
+			},
+			orderBy: [
+				{ days: 'desc' },
+				{ won_date: 'asc' },
+				{ id: 'asc' }
+			]
+		});
+	}
+
+	public getShortestReignForChampionship(championshipId: number) {
+		return this.prisma.championshipReign.findFirst({
+			where: {
+				championship_id: championshipId,
+				current: false,
+				lost_date: { not: null }
+			},
+			include: {
+				Wrestler: true,
+				Partner: true,
+				Team: true
+			},
+			orderBy: [
+				{ days: 'asc' },
+				{ won_date: 'asc' },
+				{ id: 'asc' }
+			]
+		});
+	}
+
+	public getMoreDefencesReignForChampionship(championshipId: number) {
+		return this.prisma.championshipReign.findFirst({
+			where: {
+				championship_id: championshipId,
+				defences: { gt: 0 }
+			},
+			include: {
+				Wrestler: true,
+				Partner: true,
+				Team: true
+			},
+			orderBy: {
+				defences: 'desc'
+			}
+		});
+	}
 
 	incrementDefences(id: number[], incrementBy: number = 1) {
 		if (!Array.isArray(id) || id.some(isNaN)) throw new Error('Invalid reign ID');

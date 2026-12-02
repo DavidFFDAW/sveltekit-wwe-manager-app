@@ -25,7 +25,7 @@ export const actions = {
 		try {
 			const id = Number(params.id);
 			const form = await FormService.fromRequest(request);
-			const { updateId, action, isUpdate } = form.getUpsertState();
+			const { updateId, isUpdate } = form.getUpsertState();
 			if (id !== updateId) return Helpers.error('El id no coincide');
 
 			const { error, message } = form.checkRequiredFields(ppv.getRequiredFields());
@@ -41,21 +41,19 @@ export const actions = {
 				active: form.getToggle('active'),
 				stadium: form.get('stadium'),
 				city: form.get('city'),
-				game_date: form.get('game_date')
+				game_date: form.getDatePPV('game_date')
 			};
 
-			const databaseOperation = isUpdate
+			const databaseOperation: () => Promise<PPV | null> = isUpdate
 				? () => ppv.updateById(updateId, upsertData)
 				: () => ppv.create(upsertData);
 
 			const upserted = await databaseOperation();
-			if (!upserted) return Helpers.error('Failed to upsert PPV');
-			console.log({ upserted });
-
-			return Helpers.success('Operation completed successfully');
+			if (!upserted) return Helpers.error('Algo salió mal al intentar guardar el PPV');
+			return Helpers.success('Operación completada con éxito');
 		} catch (error) {
 			console.error(error);
-			return Helpers.error('An error occurred while processing the form');
+			return Helpers.error('Ocurrió un error al procesar el formulario');
 		}
 	}
 };

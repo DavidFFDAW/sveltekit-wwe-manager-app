@@ -8,6 +8,7 @@
 
 	let { data } = $props();
 	let ppv = $derived(data.upsertDatas)!;
+	const currentYear = new Date().getFullYear();
 </script>
 
 <AsyncForm
@@ -29,7 +30,7 @@
 						label="Abreviatura"
 						name="abbreviation"
 						value={ppv.abbreviation}
-						maxLength={5}
+						maxLength={10}
 						required
 					/>
 				</div>
@@ -56,13 +57,15 @@
 			</div>
 
 			<div class="w1 flatpickr-container" style="padding: 0 10px">
-				<label class="label form-label" for="game_date">Fecha del PPV</label>
+				<label class="label form-label" for="game_date">Fecha de celebración</label>
 				<input
 					type="date"
 					id="game_date"
 					name="game_date"
 					class="w1 flatpickr-input"
 					bind:value={ppv.game_date}
+					min={`${currentYear - 1}-01-01`}
+					max={`${currentYear + 2}-12-31`}
 				/>
 			</div>
 

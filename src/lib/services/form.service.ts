@@ -27,9 +27,13 @@ export class FormService {
 		const inptDate = date ? new Date(date) : new Date();
 		return `${inptDate.getFullYear()}-${String(inptDate.getMonth() + 1).padStart(2, '0')}-${String(inptDate.getDate()).padStart(2, '0')}`;
 	}
-	public getDate(field: string): Date {
+	public getDate(field: string, hour: string = '00:00'): Date {
 		const date = this.get(field);
-		return date ? new Date(date) : new Date();
+		if (!date) return new Date();
+		return new Date(`${date}T${hour}:00Z`);
+	}
+	public getDatePPV(field: string): Date {
+		return this.getDate(field, '21:00');
 	}
 	public getUpdateId(): number {
 		if (!this.datas.has('_update_id')) return 0;

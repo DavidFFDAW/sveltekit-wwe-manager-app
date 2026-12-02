@@ -175,7 +175,7 @@
 		</div>
 	{/if}
 
-	<ButtonCreate endpoint="wrestlers/create" />
+	<ButtonCreate endpoint="wrestlers/upsert" />
 </div>
 
 <style>

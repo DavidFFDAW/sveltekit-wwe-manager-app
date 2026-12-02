@@ -5,8 +5,10 @@ import { rumble } from '$lib/server/dao/repositories/rumble.repository';
 // import { reigns } from '$lib/server/dao/repositories/reigns.repository';
 
 export const load = async () => {
+	const today = new Date();
+	const month = today.getMonth() + 1;
+	const rumbles = month >= 6 ? [] : await rumble.getCurrentRumbles();
 
-	const rumbles = await rumble.getCurrentRumbles();
 	const drafts = await blog.getDrafts({
 		select: {
 			id: true,
