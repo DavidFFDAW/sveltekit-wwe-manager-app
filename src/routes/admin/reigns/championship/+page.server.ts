@@ -13,10 +13,11 @@ export const load = async ({ locals, url }) => {
 	const year = url.searchParams.get('year') ? Number(url.searchParams.get('year')) : new Date().getFullYear();
 	const currentYear = new Date().getFullYear();
 
-	const [longestReign, shortestReign, moreDefencesReign] = await Promise.all([
+	const [longestReign, shortestReign, moreDefencesReign, wrestlerRanking] = await Promise.all([
 		reigns.getLongestReignForChampionship(championshipId),
 		reigns.getShortestReignForChampionship(championshipId),
-		reigns.getMoreDefencesReignForChampionship(championshipId)
+		reigns.getMoreDefencesReignForChampionship(championshipId),
+		reigns.getWrestlerRankingForChampionship(championshipId)
 	]);
 
 	const reignlist = await reigns.get({
@@ -75,7 +76,8 @@ export const load = async ({ locals, url }) => {
 			championship_stats: {
 				longestReign,
 				shortestReign,
-				moreDefencesReign
+				moreDefencesReign,
+				mostTimesChampion: wrestlerRanking[0] ?? null
 			},
 			reigns: reignlist.map(
 				reign =>

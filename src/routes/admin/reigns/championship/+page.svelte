@@ -29,6 +29,26 @@
 	<section class="championship-records w1" aria-labelledby="championship-records-title">
 		<h2 id="championship-records-title">Récords históricos del campeonato</h2>
 		<div class="records-grid">
+			<article class="record-card">
+				<h3>Más veces campeón</h3>
+				{#if data.reigns_panel.championship_stats.mostTimesChampion}
+					{@const champion = data.reigns_panel.championship_stats.mostTimesChampion}
+					<div class="record-champions">
+						<figure>
+							<Image src={champion.wrestler_image ?? ''} alt={champion.name} width="36" height="36" />
+							<figcaption class="record-name">{champion.name}</figcaption>
+						</figure>
+					</div>
+					<p class="record-value">
+						{champion.total_reigns} {champion.total_reigns === 1 ? 'reinado' : 'reinados'}
+					</p>
+					<p class="record-detail">
+						{champion.total_days} {champion.total_days === 1 ? 'día acumulado' : 'días acumulados'}
+					</p>
+				{:else}
+					<p class="record-detail">Sin datos disponibles</p>
+				{/if}
+			</article>
 			{#each statistics as statistic}
 				<article class="record-card">
 					<h3>{statistic.title}</h3>
@@ -36,12 +56,12 @@
 						{@const reign = statistic.reign}
 						<div class="record-champions">
 							<figure>
-								<Image src={reign.Wrestler.image_name ?? ''} alt={reign.Wrestler.name} width="72" height="72" />
+								<Image src={reign.Wrestler.image_name ?? ''} alt={reign.Wrestler.name} width="36" height="36" />
 								<figcaption class="record-name">{reign.Wrestler.name}</figcaption>
 							</figure>
 							{#if reign.Partner}
 								<figure>
-									<Image src={reign.Partner.image_name ?? ''} alt={reign.Partner.name} width="72" height="72" />
+									<Image src={reign.Partner.image_name ?? ''} alt={reign.Partner.name} width="36" height="36" />
 									<figcaption class="record-name">{reign.Partner.name}</figcaption>
 								</figure>
 							{/if}
@@ -57,7 +77,7 @@
 							{/if}
 						</p>
 						{#if reign.current}
-							<p class="record-detail">Reinado en curso</p>
+							<p class="record-detail record-current">Reinado en curso</p>
 						{/if}
 					{:else}
 						<p class="record-detail">Sin datos disponibles</p>
@@ -109,55 +129,102 @@
 
 <style>
 	.championship-records {
-		margin-bottom: 1.5rem;
+		container-type: inline-size;
+		margin-bottom: 1.25rem;
 	}
 	.championship-records h2 {
-		font-size: 1.1rem;
-		margin-bottom: 0.75rem;
+		margin: 0 0 0.65rem;
+		font-size: 0.95rem;
+		font-weight: 600;
+		color: #475569;
 	}
 	.records-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-		gap: 1rem;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.65rem;
 	}
 	.record-card {
-		padding: 1rem;
-		border: 1px solid #ddd;
-		border-radius: 0.5rem;
-		background: #fff;
-		text-align: center;
-		color: #333;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.45rem;
+		min-width: 0;
+		padding: 0.85rem;
+		border: 1px solid #e2e8f0;
+		border-radius: 0.85rem;
+		background: linear-gradient(145deg, #fff, #f8fafc);
+		box-shadow: 0 2px 6px rgb(15 23 42 / 4%);
+		color: #0f172a;
 	}
 	.record-card h3 {
-		font-size: 1rem;
-		margin-bottom: 0.75rem;
+		order: -2;
+		margin: 0;
+		font-size: 0.875rem;
+		font-weight: 500;
+		line-height: 1.4;
+		color: #475569;
+	}
+	.record-card p {
+		margin: 0;
+		overflow-wrap: anywhere;
 	}
 	.record-champions {
 		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		gap: 0.5rem;
-		margin-bottom: 0.5rem;
+		flex-direction: column;
+		gap: 0.35rem;
+		width: 100%;
 	}
 	.record-champions figure {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
 		margin: 0;
-		flex: 1 1 100px;
 		min-width: 0;
 	}
-	.record-champions figcaption {
-		margin-top: 0.25rem;
+	.record-champions :global(img) {
+		flex: 0 0 36px;
+		width: 36px;
+		height: 36px;
+		object-fit: cover;
+		object-position: top;
+		border-radius: 50%;
+		background: #e2e8f0;
+	}
+	.record-name {
+		font-size: 0.875rem;
+		font-weight: 600;
+		line-height: 1.35;
 		overflow-wrap: anywhere;
 	}
-	.record-name, .record-value {
-		font-weight: 600;
-	}
 	.record-value {
+		order: -1;
 		font-size: 1.2rem;
-		margin-top: 0.5rem;
+		font-weight: 700;
+		line-height: 1.3;
+		letter-spacing: -0.025em;
+		font-variant-numeric: tabular-nums;
+		color: #1d4ed8;
 	}
 	.record-detail {
-		font-size: 0.85rem;
-		color: #666;
+		font-size: 0.8125rem;
+		line-height: 1.4;
+		color: #64748b;
+	}
+	.record-card .record-current {
+		padding: 0.15rem 0.45rem;
+		border-radius: 0.35rem;
+		background: #ecfdf5;
+		color: #047857;
+	}
+	@container (min-width: 360px) {
+		.records-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@container (min-width: 960px) {
+		.records-grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
 	}
 
 	:root {
