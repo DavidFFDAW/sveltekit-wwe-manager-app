@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { enhance } from '$app/forms';
 	import ButtonCreate from '$lib/components/buttons/button-create.svelte';
 	import ActionsAsync from '$lib/components/buttons/grouped-actions/actions-async.svelte';
 	import ActionsCsv from '$lib/components/buttons/grouped-actions/actions-csv.svelte';
@@ -144,41 +145,160 @@
 		{/if}
 	</section>
 
-	<div class="results-toolbar">
-		<div>
-			<h1 class="uppercase">Wrestlers</h1>
-			<p class="results-count">
-				{data.total}
-				{data.total === 1 ? 'luchador encontrado' : 'luchadores encontrados'}
-			</p>
+	<div class="wrestlers-workspace">
+		<aside class="quick-create-panel" aria-labelledby="quick-create-title">
+			<div class="quick-create-heading">
+				<span class="quick-create-icon"><i class="bi bi-person-plus" aria-hidden="true"></i></span>
+				<div>
+					<h2 id="quick-create-title">Creaci?n r?pida</h2>
+					<p>A?ade un luchador al roster.</p>
+				</div>
+			</div>
+			<form method="post" action="?/quick_create" class="quick-create-form" use:enhance>
+				<label class="filter-field">
+					<span>Nombre <span class="required-mark" aria-hidden="true">*</span></span>
+					<input
+						type="text"
+						name="name"
+						placeholder="Nombre del luchador"
+						maxlength="255"
+						required
+					/>
+				</label>
+				<label class="filter-field">
+					<span>Media <span class="optional-label">Opcional</span></span>
+					<input type="number" name="overall" placeholder="Ej. 85" step="1" />
+				</label>
+				<label class="filter-field">
+					<span>Finisher <span class="optional-label">Opcional</span></span>
+					<input type="text" name="finisher" placeholder="Ej. Sweet Chin Music" maxlength="255" />
+				</label>
+				<p class="quick-create-hint">
+					Solo el nombre es obligatorio. Los datos que falten se completar?n autom?ticamente.
+				</p>
+				<button type="submit" class="apply-filters quick-create-submit">
+					<i class="bi bi-plus-lg" aria-hidden="true"></i> Crear luchador
+				</button>
+			</form>
+		</aside>
+
+		<div class="wrestlers-results">
+			<div class="results-toolbar">
+				<div>
+					<h1 class="uppercase">Wrestlers</h1>
+					<p class="results-count">
+						{data.total}
+						{data.total === 1 ? 'luchador encontrado' : 'luchadores encontrados'}
+					</p>
+				</div>
+			</div>
+
+			{#if data.wrestlers.length > 0}
+				<div class="results-footer">
+					<p class="results-count">
+						Mostrando {(data.page - 1) * 10 + 1}–{Math.min(data.page * 10, data.total)} de {data.total}
+					</p>
+					<Pagination total={data.total} itemsPerPage={10} bind:currentPage={data.page} />
+				</div>
+				<ul class="wrestlers-grid" aria-label="Luchadores">
+					{#each data.wrestlers as wrestler (wrestler.id)}
+						<li><SingleWrestlerCard {wrestler} /></li>
+					{/each}
+				</ul>
+			{:else}
+				<div class="empty-state">
+					<i class="bi bi-search" aria-hidden="true"></i>
+					<h2>No se han encontrado luchadores</h2>
+					<p>Prueba otro nombre o cambia los filtros.</p>
+					<a href="/admin/wrestlers" class="btn secondary">Limpiar filtros</a>
+				</div>
+			{/if}
 		</div>
 	</div>
-
-	{#if data.wrestlers.length > 0}
-		<div class="results-footer">
-			<p class="results-count">
-				Mostrando {(data.page - 1) * 10 + 1}–{Math.min(data.page * 10, data.total)} de {data.total}
-			</p>
-			<Pagination total={data.total} itemsPerPage={10} bind:currentPage={data.page} />
-		</div>
-		<ul class="wrestlers-grid" aria-label="Luchadores">
-			{#each data.wrestlers as wrestler (wrestler.id)}
-				<li><SingleWrestlerCard {wrestler} /></li>
-			{/each}
-		</ul>
-	{:else}
-		<div class="empty-state">
-			<i class="bi bi-search" aria-hidden="true"></i>
-			<h2>No se han encontrado luchadores</h2>
-			<p>Prueba otro nombre o cambia los filtros.</p>
-			<a href="/admin/wrestlers" class="btn secondary">Limpiar filtros</a>
-		</div>
-	{/if}
 
 	<ButtonCreate endpoint="wrestlers/upsert" />
 </div>
 
 <style>
+	.wrestlers-workspace {
+		display: grid;
+		grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+		align-items: start;
+		gap: 1.5rem;
+		width: 100%;
+		margin-top: 1.5rem;
+	}
+	.wrestlers-results {
+		min-width: 0;
+	}
+	.quick-create-panel {
+		min-width: 0;
+		padding: 1.25rem;
+		border: 1px solid var(--border, #e0e4e9);
+		border-radius: 12px;
+		background: var(--surface, #fff);
+		color: var(--text, #252b36);
+		box-shadow: 0 3px 12px rgb(15 23 42 / 4%);
+	}
+	.quick-create-heading {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		margin-bottom: 1.25rem;
+	}
+	.quick-create-icon {
+		display: grid;
+		place-items: center;
+		flex: 0 0 40px;
+		height: 40px;
+		border-radius: 10px;
+		background: var(--surface2, #f0f3f7);
+		font-size: 1.15rem;
+	}
+	.quick-create-heading h2 {
+		margin: 0;
+		font-size: 1rem;
+		line-height: 1.4;
+	}
+	.quick-create-heading p,
+	.quick-create-hint {
+		margin: 0.25rem 0 0;
+		font-size: 0.8125rem;
+		line-height: 1.5;
+		color: var(--muted, #646b78);
+	}
+	.quick-create-form {
+		display: grid;
+		gap: 1rem;
+	}
+	.quick-create-form .filter-field > span {
+		display: flex;
+		align-items: baseline;
+		gap: 0.3rem;
+	}
+	.optional-label {
+		margin-left: auto;
+		font-size: 0.75rem;
+		font-weight: 400;
+		color: var(--muted, #646b78);
+	}
+	.required-mark {
+		color: #b91c1c;
+	}
+	.quick-create-submit {
+		width: 100%;
+	}
+	.quick-create-panel :is(input, button):focus-visible {
+		outline: 2px solid var(--blue, #2563eb);
+		outline-offset: 3px;
+	}
+	@media (max-width: 800px) {
+		.wrestlers-workspace {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 1.25rem;
+		}
+	}
+
 	.filters-panel {
 		width: 100%;
 		padding: 1.25rem;
@@ -320,7 +440,7 @@
 		width: 100%;
 	}
 	.results-toolbar {
-		margin: 2rem 0 1rem;
+		margin: 0 0 1rem;
 	}
 	.results-toolbar h1 {
 		margin: 0;
