@@ -39,7 +39,7 @@
 		{#each data.championships as championship}
 			<li class="relative">
 				<a
-					href="{data.path}?championship={championship.id}"
+					href="{data.path}/championship/{championship.id}"
 					class="w1 card box chp-card flex column astart gap-5"
 					class:inactive={!championship.active}
 				>

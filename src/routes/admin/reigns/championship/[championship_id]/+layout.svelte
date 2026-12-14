@@ -1,14 +1,14 @@
 <script lang="ts">
-	import ButtonCreate from '$lib/components/buttons/button-create.svelte';
 	import PageWrapper from '$lib/components/page-wrapper/page-wrapper.svelte';
-	import Image from '$lib/components/visual/image.svelte';
-	import ChampionshipReignCard from '../championship-reign-card.svelte';
-
-	let { data } = $props();
+	let { data, children } = $props();
 	const statistics = $derived([
-		{ title: 'Reinado más largo', reign: data.reigns_panel.championship_stats.longestReign, metric: 'days' },
-		{ title: 'Reinado más corto', reign: data.reigns_panel.championship_stats.shortestReign, metric: 'days' },
-		{ title: 'Más defensas titulares', reign: data.reigns_panel.championship_stats.moreDefencesReign, metric: 'defences' }
+		{ title: 'Reinado más largo', reign: data.championship_stats.longestReign, metric: 'days' },
+		{ title: 'Reinado más corto', reign: data.championship_stats.shortestReign, metric: 'days' },
+		{
+			title: 'Más defensas titulares',
+			reign: data.championship_stats.moreDefencesReign,
+			metric: 'defences'
+		}
 	]);
 </script>
 
@@ -35,20 +35,29 @@
 					{@const champion = data.reigns_panel.championship_stats.mostTimesChampion}
 					<div class="record-champions">
 						<figure>
-							<Image src={champion.wrestler_image ?? ''} alt={champion.name} width="36" height="36" />
+							<img
+								class="record-image"
+								src={champion.wrestler_image ?? ''}
+								alt={champion.name}
+								width="36"
+								height="36"
+							/>
 							<figcaption class="record-name">{champion.name}</figcaption>
 						</figure>
 					</div>
 					<p class="record-value">
-						{champion.total_reigns} {champion.total_reigns === 1 ? 'reinado' : 'reinados'}
+						{champion.total_reigns}
+						{champion.total_reigns === 1 ? 'reinado' : 'reinados'}
 					</p>
 					<p class="record-detail">
-						{champion.total_days} {champion.total_days === 1 ? 'día acumulado' : 'días acumulados'}
+						{champion.total_days}
+						{champion.total_days === 1 ? 'día acumulado' : 'días acumulados'}
 					</p>
 				{:else}
 					<p class="record-detail">Sin datos disponibles</p>
 				{/if}
 			</article>
+
 			{#each statistics as statistic}
 				<article class="record-card">
 					<h3>{statistic.title}</h3>
@@ -56,12 +65,24 @@
 						{@const reign = statistic.reign}
 						<div class="record-champions">
 							<figure>
-								<Image src={reign.Wrestler.image_name ?? ''} alt={reign.Wrestler.name} width="36" height="36" />
+								<img
+									class="record-image"
+									src={reign.Wrestler.image_name ?? ''}
+									alt={reign.Wrestler.name}
+									width="36"
+									height="36"
+								/>
 								<figcaption class="record-name">{reign.Wrestler.name}</figcaption>
 							</figure>
 							{#if reign.Partner}
 								<figure>
-									<Image src={reign.Partner.image_name ?? ''} alt={reign.Partner.name} width="36" height="36" />
+									<img
+										class="record-image"
+										src={reign.Partner.image_name ?? ''}
+										alt={reign.Partner.name}
+										width="36"
+										height="36"
+									/>
 									<figcaption class="record-name">{reign.Partner.name}</figcaption>
 								</figure>
 							{/if}
@@ -105,26 +126,7 @@
 		</div>
 	</form>
 
-	<!-- <Debug datas={data.reigns_panel} /> -->
-
-	{#if data.reigns_panel.reigns.length > 0}
-		<div class="grouped-championship-reigns">
-			<ul class="w1 championship-reigns-list">
-				{#each data.reigns_panel.reigns as reign}
-					{@const isTag = reign.Partner && reign.Championship.tag}
-					<li
-						class="w1 championship-reign-item"
-						data-championship-id={reign.championship_id}
-						data-reign-id={reign.id}
-					>
-						<ChampionshipReignCard isTag={isTag as boolean} reign={reign as any} />
-					</li>
-				{/each}
-			</ul>
-		</div>
-	{/if}
-
-	<ButtonCreate endpoint="/reigns/create" />
+	{@render children()}
 </PageWrapper>
 
 <style>
@@ -225,93 +227,5 @@
 		.records-grid {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
-	}
-
-	:root {
-		--background-color: #f9f9f9;
-		--box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-	}
-
-	.grouped-championship-reigns {
-		display: flex;
-		flex-direction: column;
-		gap: 2rem;
-	}
-	.championship-reigns-list {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-		gap: 1rem;
-	}
-
-	.championship-reign-item {
-		background-color: var(--background-color);
-		border-radius: 0.5rem;
-		padding: 1rem;
-		box-shadow: var(--box-shadow);
-	}
-
-	.grid.championships-list {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-		place-items: stretch;
-		gap: 12px;
-	}
-
-	.grid.championships-list a {
-		width: 100%;
-		height: 100%;
-		min-height: 135px;
-		max-height: 135px;
-		display: flex;
-		justify-content: space-around;
-		flex-direction: column;
-		align-items: center;
-		gap: 15px;
-		padding: 20px 15px;
-		border-radius: 8px;
-		background-color: #fff;
-		border: 1px solid #ccc;
-		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-		text-align: center;
-	}
-
-	.grid.championships-list a:hover {
-		background-color: #e8f5fe;
-		border-color: #00aaff;
-		box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-	}
-
-	.grid.championships-list a img {
-		width: 80px;
-		height: 60px;
-		max-width: 80px;
-		max-height: 80px;
-		object-fit: contain;
-	}
-	.grid.championships-list a.inactive img {
-		opacity: 0.5;
-		filter: grayscale(60%);
-	}
-	.grid.championships-list a h2 {
-		font-size: 1rem;
-		color: #333;
-		text-transform: uppercase;
-		font-family: 'rumble';
-		letter-spacing: -1px;
-	}
-
-	.grid.championships-list a .badge {
-		position: absolute;
-		top: 10px;
-		right: 10px;
-	}
-
-	.grid.championships-list a .badge.badge-active {
-		display: inline-block;
-		font-size: 0.75rem;
-		padding: 2px 10px;
-		border-radius: 50px;
-		background-color: #333;
-		color: #fff;
 	}
 </style>
