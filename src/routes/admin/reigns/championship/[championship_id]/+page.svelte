@@ -4,6 +4,10 @@
 	let { data } = $props();
 </script>
 
+<pre class="debug real-data">
+		{JSON.stringify(data, null, 5)}
+	</pre>
+
 {#if data.reigns_panel.reigns.length > 0}
 	<div class="grouped-championship-reigns">
 		<ul class="w1 championship-reigns-list">

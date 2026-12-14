@@ -1,5 +1,6 @@
 <script lang="ts">
 	import PageWrapper from '$lib/components/page-wrapper/page-wrapper.svelte';
+	import Debug from '$lib/components/visual/debug.svelte';
 	let { data, children } = $props();
 	const statistics = $derived([
 		{ title: 'Reinado más largo', reign: data.championship_stats.longestReign, metric: 'days' },
@@ -24,6 +25,10 @@
 			<span class="tooltip">Nuevo reinado</span>
 		</a>
 	</header>
+
+	<pre class="debug">
+		{JSON.stringify(data, null, 5)}
+	</pre>
 
 	<section class="championship-records w1" aria-labelledby="championship-records-title">
 		<h2 id="championship-records-title">Récords históricos del campeonato</h2>
