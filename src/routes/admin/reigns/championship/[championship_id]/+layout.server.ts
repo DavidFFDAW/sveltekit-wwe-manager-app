@@ -27,6 +27,8 @@ export const load = async ({ params }) => {
 	);
 
 	return {
+		currentYear,
+		championshipId,
 		years: differentYears,
 		championship_stats: {
 			longestReign,

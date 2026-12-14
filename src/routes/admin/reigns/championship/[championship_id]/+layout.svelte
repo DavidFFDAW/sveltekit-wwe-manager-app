@@ -23,7 +23,6 @@
 			<i class="bi bi-plus"></i>
 			<span class="tooltip">Nuevo reinado</span>
 		</a>
-		<!-- <HttpButton href="/api/reigns/update-days/current" icon="refresh">Actualizar días</HttpButton> -->
 	</header>
 
 	<section class="championship-records w1" aria-labelledby="championship-records-title">
@@ -31,8 +30,8 @@
 		<div class="records-grid">
 			<article class="record-card">
 				<h3>Más veces campeón</h3>
-				{#if data.reigns_panel.championship_stats.mostTimesChampion}
-					{@const champion = data.reigns_panel.championship_stats.mostTimesChampion}
+				{#if data.championship_stats.mostTimesChampion}
+					{@const champion = data.championship_stats.mostTimesChampion}
 					<div class="record-champions">
 						<figure>
 							<img
@@ -109,16 +108,16 @@
 	</section>
 
 	<form action="" method="get" class="w1 box">
-		<input type="hidden" name="id" value={data.reigns_panel.championshipId} />
+		<input type="hidden" name="id" value={data.championshipId} />
 		<div class="w1 flex start acenter gap-small buttons year-buttons-container">
-			{#each data.reigns_panel.years as yr}
+			{#each data.years as yr}
 				<button
 					type="submit"
 					name="year"
 					value={yr}
 					class="btn filter"
-					class:active={yr === data.reigns_panel.currentYear}
-					disabled={yr === data.reigns_panel.currentYear}
+					class:active={yr === data.currentYear}
+					disabled={yr === data.currentYear}
 				>
 					{yr}
 				</button>
