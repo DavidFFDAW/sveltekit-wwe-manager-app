@@ -5,11 +5,10 @@ import DateUtils from '$lib/utils/date.utils.js';
 import { Utils } from '$lib/utils/general.utils.js';
 import { ReignUtils } from '$lib/utils/reign.utils.js';
 
-export const load = async ({ locals, url }) => {
+export const load = async ({ locals, params, url }) => {
 	if (!Helpers.hasPermission(locals)) throw Helpers.redirection('/');
 
-	const paramChampionship = url.searchParams.get('id');
-	const championshipId = Number(paramChampionship);
+	const championshipId = Number(params.championship_id);
 	const year = url.searchParams.get('year')
 		? Number(url.searchParams.get('year'))
 		: new Date().getFullYear();
@@ -39,7 +38,7 @@ export const load = async ({ locals, url }) => {
 					lost_date: null
 				}
 			],
-			Championship: { id: Number(paramChampionship) }
+			Championship: { id: championshipId }
 		},
 		include: {
 			Championship: { select: { id: true, name: true, slug: true, image: true, tag: true } },
@@ -53,39 +52,16 @@ export const load = async ({ locals, url }) => {
 	const format: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'short', day: 'numeric' };
 
 	return {
-		reigns_panel: {
-			type: 'reigns',
-			championshipId,
-			currentYear: year,
-			reigns: reignlist.map(
-				(reign) =>
-					({
-						...reign,
-						won_date_str: reign.won_date ? Utils.toLocaleDate(reign.won_date, format) : '',
-						lost_date_str: reign.lost_date ? Utils.toLocaleDate(reign.lost_date, format) : '',
-						days_month: reign.days ? ReignUtils.getDaysAndMonths(reign.days) : ''
-					}) as any
-			)
-		}
+		reigns: reignlist.map(
+			(reign) =>
+				({
+					...reign,
+					won_date_str: reign.won_date ? Utils.toLocaleDate(reign.won_date, format) : '',
+					lost_date_str: reign.lost_date ? Utils.toLocaleDate(reign.lost_date, format) : '',
+					days_month: reign.days ? ReignUtils.getDaysAndMonths(reign.days) : ''
+				}) as any
+		)
 	};
-
-	// const championshipReigns = await ReignsDao.getChampionshipReignsOrderedWithTeamNames({
-	//     won_date: 'asc',
-	// });
-
-	// const groupedByChampionship = championshipReigns.reduce((acc: Record<number, (typeof reign)[]>, reign) => {
-	//     const championshipId = reign.Championship.id;
-	//     if (!acc[championshipId]) {
-	//         acc[championshipId] = [];
-	//     }
-	//     acc[championshipId].push(reign);
-	//     return acc;
-	// }, {});
-
-	// return {
-	//     reigns: Object.entries(groupedByChampionship),
-	//     championships: Object.values(groupedByChampionship).map(reigns => reigns[0].Championship),
-	// };
 };
 
 export const actions = {

@@ -4,14 +4,10 @@
 	let { data } = $props();
 </script>
 
-<pre class="debug real-data">
-		{JSON.stringify(data, null, 5)}
-	</pre>
-
-{#if data.reigns_panel.reigns.length > 0}
+{#if data.reigns.length > 0}
 	<div class="grouped-championship-reigns">
 		<ul class="w1 championship-reigns-list">
-			{#each data.reigns_panel.reigns as reign}
+			{#each data.reigns as reign}
 				{@const isTag = reign.Partner && reign.Championship.tag}
 				<li
 					class="w1 championship-reign-item"
