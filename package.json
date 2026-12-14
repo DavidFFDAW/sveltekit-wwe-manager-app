@@ -60,5 +60,6 @@
 		"quill": "^2.0.3",
 		"svelte-quill": "^1.2.0",
 		"web-push": "^3.6.7"
-	}
+	},
+	"packageManager": "pnpm@12.29.0"
 }
