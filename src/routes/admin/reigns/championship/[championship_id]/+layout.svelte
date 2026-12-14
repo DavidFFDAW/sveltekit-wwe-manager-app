@@ -26,10 +26,6 @@
 		</a>
 	</header>
 
-	<pre class="debug">
-		{JSON.stringify(data, null, 5)}
-	</pre>
-
 	<section class="championship-records w1" aria-labelledby="championship-records-title">
 		<h2 id="championship-records-title">Récords históricos del campeonato</h2>
 		<div class="records-grid">
