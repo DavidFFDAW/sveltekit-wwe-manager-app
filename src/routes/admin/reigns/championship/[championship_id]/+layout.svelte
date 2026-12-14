@@ -108,23 +108,22 @@
 		</div>
 	</section>
 
-	<form action="" method="get" class="w1 box">
-		<input type="hidden" name="id" value={data.championshipId} />
-		<div class="w1 flex start acenter gap-small buttons year-buttons-container">
-			{#each data.years as yr}
-				<button
-					type="submit"
-					name="year"
-					value={yr}
-					class="btn filter"
-					class:active={yr === data.currentYear}
-					disabled={yr === data.currentYear}
-				>
-					{yr}
-				</button>
-			{/each}
-		</div>
-	</form>
+	<div class="w1 flex start acenter gap-small buttons year-buttons-container">
+		{#each data.years as yr}
+			<a
+				href="?year={yr}"
+				data-name="year"
+				data-value={yr}
+				class="btn filter"
+				class:active={yr === data.currentYear}
+				data-disabled={yr === data.currentYear}
+				data-sveltekit-replacestate
+				data-sveltekit-noscroll
+			>
+				{yr}
+			</a>
+		{/each}
+	</div>
 
 	{@render children()}
 </PageWrapper>
