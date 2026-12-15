@@ -50,6 +50,7 @@ export const load = async ({ params, url }) => {
 	const format: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'short', day: 'numeric' };
 
 	return {
+		year,
 		reigns: reignlist.map(
 			(reign) =>
 				({
