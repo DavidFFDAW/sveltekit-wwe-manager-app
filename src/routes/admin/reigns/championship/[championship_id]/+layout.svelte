@@ -1,6 +1,7 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import PageWrapper from '$lib/components/page-wrapper/page-wrapper.svelte';
-	import Debug from '$lib/components/visual/debug.svelte';
+	import Image from '$lib/components/visual/image.svelte';
 	let { data, children } = $props();
 	const statistics = $derived([
 		{ title: 'Reinado más largo', reign: data.championship_stats.longestReign, metric: 'days' },
@@ -11,6 +12,14 @@
 			metric: 'defences'
 		}
 	]);
+
+	let currentYear = $derived(
+		Number(
+			page.url.searchParams.has('year')
+				? page.url.searchParams.get('year')
+				: new Date().getFullYear()
+		)
+	);
 </script>
 
 <PageWrapper page="championship-reigns">
@@ -25,6 +34,39 @@
 			<span class="tooltip">Nuevo reinado</span>
 		</a>
 	</header>
+
+	{#if data.championshipData}
+		{@const championship = data.championshipData}
+		<section class="championship-summary w1" aria-labelledby="championship-name">
+			<div class="championship-image">
+				<Image
+					src={championship.image}
+					alt=""
+					width="80"
+					height="80"
+					fallback="/unknown-championship.webp"
+				/>
+			</div>
+			<div class="championship-info">
+				<p class="championship-label">Campeonato en revisión</p>
+				<h2 id="championship-name">
+					{championship.name || championship.short_title || 'Campeonato'}
+				</h2>
+				<ul class="championship-tags" aria-label="Datos del campeonato">
+					{#if championship.brand}
+						<li class="championship-brand">{championship.brand}</li>
+					{/if}
+					{#if championship.gender === 'M' || championship.gender === 'F'}
+						<li>{championship.gender === 'F' ? 'Femenino' : 'Masculino'}</li>
+					{/if}
+					<li>{championship.tag ? 'Por parejas' : 'Individual'}</li>
+					<li class:championship-active={championship.active}>
+						{championship.active ? 'Activo' : 'Inactivo'}
+					</li>
+				</ul>
+			</div>
+		</section>
+	{/if}
 
 	<section class="championship-records w1" aria-labelledby="championship-records-title">
 		<h2 id="championship-records-title">Récords históricos del campeonato</h2>
@@ -115,8 +157,8 @@
 				data-name="year"
 				data-value={yr}
 				class="btn filter"
-				class:active={yr === data.currentYear}
-				data-disabled={yr === data.currentYear}
+				class:active={yr === currentYear}
+				data-disabled={yr === currentYear}
 				data-sveltekit-replacestate
 				data-sveltekit-noscroll
 			>
@@ -125,10 +167,88 @@
 		{/each}
 	</div>
 
-	{@render children()}
+	<section class="championship-records championship-reigns-page-content">
+		{@render children()}
+	</section>
 </PageWrapper>
 
 <style>
+	.championship-summary {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		box-sizing: border-box;
+		padding: 1rem;
+		border: 1px solid #e2e8f0;
+		border-left: 4px solid #1d4ed8;
+		border-radius: 0.85rem;
+		background: linear-gradient(120deg, #eff6ff, #fff);
+	}
+	.championship-image {
+		flex: 0 0 80px;
+	}
+	.championship-image :global(img) {
+		display: block;
+		width: 80px;
+		height: 80px;
+		object-fit: contain;
+	}
+	.championship-info {
+		min-width: 0;
+	}
+	.championship-label {
+		margin: 0 0 0.25rem;
+		font-size: 0.75rem;
+		font-weight: 600;
+		color: #475569;
+	}
+	.championship-info h2 {
+		margin: 0;
+		font-size: clamp(1.05rem, 2.5vw, 1.4rem);
+		line-height: 1.3;
+		color: #0f172a;
+		overflow-wrap: anywhere;
+	}
+	.championship-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+		margin: 0.6rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.championship-tags li {
+		padding: 0.2rem 0.5rem;
+		border-radius: 0.35rem;
+		background: #f1f5f9;
+		font-size: 0.75rem;
+		font-weight: 500;
+		line-height: 1.4;
+		color: #475569;
+		overflow-wrap: anywhere;
+	}
+	.championship-tags .championship-brand {
+		background: #dbeafe;
+		color: #1e40af;
+	}
+	.championship-tags .championship-active {
+		background: #ecfdf5;
+		color: #047857;
+	}
+	@media (max-width: 480px) {
+		.championship-summary {
+			align-items: flex-start;
+			gap: 0.65rem;
+			padding: 0.75rem;
+		}
+		.championship-image {
+			flex-basis: 56px;
+		}
+		.championship-image :global(img) {
+			width: 56px;
+			height: 56px;
+		}
+	}
 	.championship-records {
 		container-type: inline-size;
 		margin-bottom: 1.25rem;

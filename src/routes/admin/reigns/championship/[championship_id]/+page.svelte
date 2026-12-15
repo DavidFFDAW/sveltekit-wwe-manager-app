@@ -5,20 +5,18 @@
 </script>
 
 {#if data.reigns.length > 0}
-	<div class="grouped-championship-reigns">
-		<ul class="w1 championship-reigns-list">
-			{#each data.reigns as reign}
-				{@const isTag = reign.Partner && reign.Championship.tag}
-				<li
-					class="w1 championship-reign-item"
-					data-championship-id={reign.championship_id}
-					data-reign-id={reign.id}
-				>
-					<ChampionshipReignCard isTag={isTag as boolean} reign={reign as any} />
-				</li>
-			{/each}
-		</ul>
-	</div>
+	<ul class="w1 championship-reigns-list">
+		{#each data.reigns as reign}
+			{@const isTag = reign.Partner && reign.Championship.tag}
+			<li
+				class="w1 championship-reign-item"
+				data-championship-id={reign.championship_id}
+				data-reign-id={reign.id}
+			>
+				<ChampionshipReignCard isTag={isTag as boolean} reign={reign as any} />
+			</li>
+		{/each}
+	</ul>
 {/if}
 
 <ButtonCreate endpoint="/reigns/create" />
@@ -27,12 +25,6 @@
 	:root {
 		--background-color: #f9f9f9;
 		--box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-	}
-
-	.grouped-championship-reigns {
-		display: flex;
-		flex-direction: column;
-		gap: 2rem;
 	}
 	.championship-reigns-list {
 		display: grid;

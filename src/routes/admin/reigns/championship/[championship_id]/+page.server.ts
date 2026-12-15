@@ -5,9 +5,7 @@ import DateUtils from '$lib/utils/date.utils.js';
 import { Utils } from '$lib/utils/general.utils.js';
 import { ReignUtils } from '$lib/utils/reign.utils.js';
 
-export const load = async ({ locals, params, url }) => {
-	if (!Helpers.hasPermission(locals)) throw Helpers.redirection('/');
-
+export const load = async ({ params, url }) => {
 	const championshipId = Number(params.championship_id);
 	const year = url.searchParams.get('year')
 		? Number(url.searchParams.get('year'))

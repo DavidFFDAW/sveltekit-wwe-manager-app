@@ -1,6 +1,8 @@
+import { championship } from '$lib/server/dao/repositories/championship.repository.js';
 import { reigns } from '$lib/server/dao/repositories/reigns.repository';
 
 export const load = async ({ params }) => {
+	console.count('[LAYOUT] Carga de estadísticas');
 	const championshipId = Number(params.championship_id);
 	const [longestReign, shortestReign, moreDefencesReign, wrestlerRanking] = await Promise.all([
 		reigns.getLongestReignForChampionship(championshipId),
@@ -8,6 +10,8 @@ export const load = async ({ params }) => {
 		reigns.getMoreDefencesReignForChampionship(championshipId),
 		reigns.getWrestlerRankingForChampionship(championshipId)
 	]);
+
+	const championshipData = await championship.getById(championshipId);
 
 	const firstReign = await reigns.getRow({
 		select: {
@@ -27,8 +31,8 @@ export const load = async ({ params }) => {
 	);
 
 	return {
-		currentYear,
 		championshipId,
+		championshipData,
 		years: differentYears,
 		championship_stats: {
 			longestReign,
