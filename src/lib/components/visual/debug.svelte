@@ -1,9 +1,26 @@
 <script>
 	let { datas, full = true } = $props();
+	let jsonData = $derived(JSON.stringify(datas, null, 4));
+
+	const exportData = () => {
+		const blob = new Blob([jsonData], { type: 'application/json' });
+		const url = URL.createObjectURL(blob);
+		const a = document.createElement('a');
+		a.href = url;
+		a.download = 'data.json';
+		a.click();
+		setTimeout(() => {
+			URL.revokeObjectURL(url);
+			a.remove();
+		}, 100);
+	};
 </script>
 
 <pre class="dev" class:full>
-	{JSON.stringify(datas, null, 4)}
+	<button type="button" onclick={exportData}>
+		Exportar
+	</button>
+{jsonData}
 </pre>
 
 <style>

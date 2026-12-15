@@ -20,6 +20,10 @@
 				<i class="bi bi-calendar" aria-hidden="true"></i>
 				<span>Por fecha</span>
 			</a>
+			<a href="{data.path}/year">
+				<i class="bi bi-calendar-range" aria-hidden="true"></i>
+				<span>Por año</span>
+			</a>
 			<a href="{data.path}/defences/update">
 				<i class="bi bi-shield" aria-hidden="true"></i>
 				<span>Actualizar defensas</span>
@@ -66,7 +70,7 @@
 <style>
 	.reign-actions {
 		display: grid;
-		grid-template-columns: repeat(4, auto);
+		grid-template-columns: repeat(5, auto);
 		width: fit-content;
 		max-width: 100%;
 		margin: 12px 0 18px;
@@ -120,7 +124,7 @@
 		outline-offset: -3px;
 	}
 
-	@media (max-width: 640px) {
+	@media (max-width: 800px) {
 		.reign-actions {
 			width: 100%;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -128,14 +132,21 @@
 		.reign-actions a {
 			padding: 10px 8px;
 		}
-		.reign-actions a:nth-child(3) {
-			border-left: none;
+		.reign-actions a:nth-child(n + 3) {
 			border-top: 1px solid #d9dde2;
-			border-radius: 0 0 0 7px;
 		}
-		.reign-actions a:nth-child(4) {
-			border-top: 1px solid #d9dde2;
-			border-radius: 0 0 7px 0;
+		.reign-actions a:nth-child(odd) {
+			border-left: none;
+		}
+		.reign-actions a:first-child {
+			border-radius: 7px 0 0 0;
+		}
+		.reign-actions a:nth-child(2) {
+			border-radius: 0 7px 0 0;
+		}
+		.reign-actions a:last-child {
+			grid-column: 1 / -1;
+			border-radius: 0 0 7px 7px;
 		}
 	}
 
