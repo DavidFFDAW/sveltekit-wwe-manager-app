@@ -8,32 +8,18 @@
 	import GlobalUtilLinks from './global-admin-links/global-util-links.svelte';
 	import { page } from '$app/state';
 	import MetaTagsSeo from '$lib/components/seo/meta-tags-seo.svelte';
-	import { AnalyticsHelpers } from './api/analytics/track/analytics.helper';
+	import { goto } from '$app/navigation';
+	import { onMount } from 'svelte';
 
 	let { data, children } = $props();
 
-	const handleLinkClick = (event: Event) => {
-		if (data.isAdminPage) return;
-		const target = event.target as HTMLElement;
-		const link = target.closest('a');
-		if (!link) return;
-
-		const href = link.href;
-		const url = new URL(href);
-		const path =
-			url.hostname !== data.hostname ? url.href : url.pathname + url.searchParams.toString();
-
-		// if (path.startsWith('admin') || path.startsWith('/admin')) return;
-		// AnalyticsHelpers.track('link_click', path);
-	};
-
-	$effect(() => {
-		if (!data.isAdminPage) AnalyticsHelpers.track('pageview', page.url.pathname);
-
-		document.addEventListener('click', handleLinkClick);
-		return () => {
-			document.removeEventListener('click', handleLinkClick);
-		};
+	onMount(() => {
+		const hasAlreadyVisited = Boolean(sessionStorage.getItem('isFirstTime'));
+		if (data.userIsAdmin && !data.isAdminPage && !hasAlreadyVisited) {
+			// when an admin user visits the site for the first time and is not on an admin page, redirect to the admin page
+			sessionStorage.setItem('isFirstTime', '1');
+			goto('/admin');
+		}
 	});
 </script>
 

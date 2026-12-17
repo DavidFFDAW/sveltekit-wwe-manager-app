@@ -4,8 +4,6 @@ import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ url, locals }) => {
 	const hasPermission = Helpers.hasPermission(locals);
-	console.log({ hasPermission });
-
 	if (!hasPermission)
 		return Api.error('Permission denied');
 
