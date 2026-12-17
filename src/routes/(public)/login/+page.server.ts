@@ -50,7 +50,8 @@ export const actions = {
 			cookies.set(COOKIE_NAME, jwtToken, {
 				maxAge: tokenTime,
 				secure: process.env.NODE_ENV === 'production',
-				sameSite: 'strict',
+				// Include the session on initial top-level navigations, such as a PWA launch.
+				sameSite: 'lax',
 				httpOnly: true,
 				path: '/'
 			});

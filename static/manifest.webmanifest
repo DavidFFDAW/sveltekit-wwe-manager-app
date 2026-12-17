@@ -1,6 +1,6 @@
 {
 	"display": "standalone",
-	"start_url": "/admin/dashboard",
+	"start_url": "/",
 	"theme_color": "#000000",
 	"background_color": "#ffffff",
 	"name": "WWE 2K App",
