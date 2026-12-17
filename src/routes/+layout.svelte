@@ -18,7 +18,7 @@
 		if (data.userIsAdmin && !data.isAdminPage && !hasAlreadyVisited) {
 			// when an admin user visits the site for the first time and is not on an admin page, redirect to the admin page
 			sessionStorage.setItem('isFirstTime', '1');
-			goto('/admin');
+			goto('/admin/dashboard');
 		}
 	});
 </script>
