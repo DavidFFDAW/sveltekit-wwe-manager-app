@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import { installPwa, pwaInstall } from '$lib/pwa-install.svelte';
 	import { blur, fade } from 'svelte/transition';
 	type BgPosition = 'center' | 'top' | 'bottom' | 'left' | 'right';
 	interface Props {
@@ -64,10 +65,38 @@
 				</ul>
 			</nav>
 		{/if}
+		{#if path === '/' && pwaInstall.prompt && !pwaInstall.standalone && !pwaInstall.installed}
+			<div class="install-app">
+				<button type="button" class="btn btn-primary" onclick={installPwa}>
+					<i class="bi bi-download" aria-hidden="true"></i>
+					Consigue la app
+				</button>
+			</div>
+		{/if}
+		{#if path === '/' && pwaInstall.error}
+			<p class="install-error" role="status">{pwaInstall.error}</p>
+		{/if}
 	</div>
 </header>
 
 <style>
+	.install-app {
+		display: flex;
+		justify-content: center;
+		padding: 12px 15px;
+		background: #001;
+	}
+	.install-app button {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+	}
+	.install-error {
+		padding: 12px 15px;
+		background: #001;
+		color: #fff;
+		text-align: center;
+	}
 	header.home-page-header.main-app-header {
 		position: relative;
 		display: flex;
