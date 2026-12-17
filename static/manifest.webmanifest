@@ -1,6 +1,6 @@
 {
 	"display": "standalone",
-	"start_url": "/",
+	"start_url": "/admin/dashboard",
 	"theme_color": "#000000",
 	"background_color": "#ffffff",
 	"name": "WWE 2K App",
@@ -9,7 +9,6 @@
 	"description": "WWE 2K App",
 	"lang": "es",
 	"orientation": "portrait",
-
 	"icons": [
 		{
 			"src": "/icons/maskable.png",

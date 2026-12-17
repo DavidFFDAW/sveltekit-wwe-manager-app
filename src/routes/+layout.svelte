@@ -8,19 +8,8 @@
 	import GlobalUtilLinks from './global-admin-links/global-util-links.svelte';
 	import { page } from '$app/state';
 	import MetaTagsSeo from '$lib/components/seo/meta-tags-seo.svelte';
-	import { goto } from '$app/navigation';
-	import { onMount } from 'svelte';
 
 	let { data, children } = $props();
-
-	onMount(() => {
-		const hasAlreadyVisited = Boolean(sessionStorage.getItem('isFirstTime'));
-		if (data.userIsAdmin && !data.isAdminPage && !hasAlreadyVisited) {
-			// when an admin user visits the site for the first time and is not on an admin page, redirect to the admin page
-			sessionStorage.setItem('isFirstTime', '1');
-			goto('/admin/dashboard');
-		}
-	});
 </script>
 
 <MetaTagsSeo page={page.data} />
